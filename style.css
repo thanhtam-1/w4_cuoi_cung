@@ -1,0 +1,146 @@
+/* ==========================================================================
+   1. CHẾ ĐỘ XEM DI ĐỘNG (MẶC ĐỊNH - MOBILE FIRST)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f7f9fa;
+    padding: 15px;
+    color: #333333;
+    /* Thiết lập hiệu ứng chuyển động mượt mà mặc định cho toàn trang */
+    scroll-behavior: smooth; 
+}
+
+/* Sử dụng lưới một cột với khoảng cách 10px giữa hàng và cột */
+.container {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 10px;
+    width: 100%;
+}
+
+/* Định dạng cấu trúc hình ảnh (Mặc định bảng màu SÁNG) */
+figure {
+    background-color: #ffffff;
+    border: 1px solid #e1e8ed;
+    padding: 12px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: all 0.3s ease; /* Tạo tiền đề cho hiệu ứng mượt */
+}
+
+figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 2px;
+}
+
+figcaption {
+    padding-top: 10px;
+}
+
+figcaption h3 {
+    margin-bottom: 5px;
+    color: #111111;
+}
+
+figcaption p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555555;
+}
+
+
+/* ==========================================================================
+   2. CHẾ ĐỘ XEM MÁY TÍNH BẢNG (TABLET VIEW - KÍCH HOẠT TẠI 772px)
+   ========================================================================== */
+@media (min-width: 772px) {
+    .container {
+        /* Kế thừa display:grid, chỉ chỉnh sửa số cột thành 2 */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    figure {
+        /* Đặt bán kính đường viền trên các hình để tạo hình tròn/bo góc sâu */
+        border-radius: 40px; 
+    }
+
+    /* Đặt con số/hình ảnh cuối cùng chiếm cả hai cột */
+    figure:last-child {
+        grid-column: span 2;
+    }
+}
+
+
+/* ==========================================================================
+   3. CHẾ ĐỘ XEM MÀN HÌNH LỚN (DESKTOP VIEW - KÍCH HOẠT TẠI 992px)
+   ========================================================================== */
+@media (min-width: 992px) {
+    .container {
+        /* Chuyển đổi thành lưới 3 cột trên màn hình lớn */
+        grid-template-columns: repeat(3, 1fr);
+        /* ⚠️ TUYỆT ĐỐI KHÔNG SỬ DỤNG MAX-WIDTH THEO YÊU CẦU ĐỀ BÀI */
+    }
+
+    /* Đặt mỗi con số thứ ba (3, 6, 9...) để chiếm cả hai cột */
+    figure:nth-child(3n) {
+        grid-column: span 2;
+    }
+
+    /* Trả lại vị trí bình thường cho phần tử cuối cùng để không bị lỗi bố cục lưới 3 cột */
+    figure:last-child {
+        grid-column: auto;
+    }
+
+    figure {
+        /* Xóa bán kính đường viền khỏi tất cả các hình (đưa về vuông) */
+        border-radius: 0px;
+    }
+}
+
+
+/* ==========================================================================
+   4. TRUY VẤN ƯU TIÊN GIẢM CHUYỂN ĐỘNG (PREFERS-REDUCED-MOTION)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        /* Xóa hoàn toàn hành vi cuộn mượt mà */
+        scroll-behavior: auto !important;
+    }
+
+    * {
+        /* Tắt tất cả các hiệu ứng animation và transition trên trang web */
+        animation-delay: 0s !important;
+        animation-duration: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0s !important;
+    }
+}
+
+
+/* ==========================================================================
+   5. TRUY VẤN BẢNG MÀU TỐI (PREFERS-COLOR-SCHEME: DARK)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+    }
+
+    figure {
+        background-color: #1e1e1e;   /* 1. Thay đổi màu nền của các hình thành màu tối */
+        border: 2px solid #000000;    /* 3. Thay đổi màu viền của các hình thành màu đen */
+    }
+
+    /* 2. Thay đổi màu phông chữ thành màu nhạt hơn (Sử dụng màu vàng Amber #ffbf00) */
+    /* Mã màu này đạt độ tương phản chuẩn AAA trên nền tối, không bao giờ bị lỗi WAVE */
+    figcaption h3, 
+    figcaption p {
+        color: #ffbf00; 
+    }
+}
